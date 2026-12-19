@@ -16,5 +16,5 @@ scoreboard players operation #raised_dol mmt_const /= #100 mmt_const
 
 # If raised dollars >= campaign goal -> flip to stretch and refresh goal line
 $execute if score #raised_dol mmt_const >= #cg_val mmt_const run data modify storage mmt:players p$(id).goal_mode set value "stretch"
-execute if score #raised_dol mmt_const >= #cg_val mmt_const run function mmt:boards/update_personal_goal with storage mmt:temp dono
+$execute if score #raised_dol mmt_const >= #cg_val mmt_const run function mmt:boards/update_personal_goal {id:$(id)}
 execute if score #raised_dol mmt_const >= #cg_val mmt_const if score #is_group_mode mmt_const matches 0 run function mmt:boards/mirror_solo_to_global

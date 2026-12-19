@@ -17,5 +17,3 @@ scoreboard players operation #raised_dol mmt_const /= #100 mmt_const
 # If raised dollars >= group campaign goal -> flip to stretch and refresh group goal line
 execute if score #raised_dol mmt_const >= #cg_val mmt_const run data modify storage mmt:global data.goal_mode set value "stretch"
 execute if score #raised_dol mmt_const >= #cg_val mmt_const run function mmt:admin/update_group_goal
-
-function mmt:boards/check_personal_dono_goal with storage mmt:temp book
